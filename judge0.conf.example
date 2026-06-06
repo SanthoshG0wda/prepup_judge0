@@ -1,0 +1,91 @@
+################################################################################
+# PrepUp Judge0 Service Configuration
+################################################################################
+# Copy this file to judge0.conf, then replace all CHANGE_ME values.
+# Helper: ./scripts/generate-secrets.sh
+
+################################################################################
+# Judge0 Server
+################################################################################
+JUDGE0_TELEMETRY_ENABLE=false
+ENABLE_WAIT_RESULT=true
+ENABLE_BATCHED_SUBMISSIONS=true
+MAX_SUBMISSION_BATCH_SIZE=20
+ENABLE_CALLBACKS=false
+USE_DOCS_AS_HOMEPAGE=false
+
+################################################################################
+# Workers
+################################################################################
+# Blank COUNT lets Judge0 use its default: 2 * nproc.
+INTERVAL=0.1
+COUNT=
+MAX_QUEUE_SIZE=100
+
+################################################################################
+# Access Control
+################################################################################
+# Leave ALLOW_ORIGIN blank when only your backend calls Judge0.
+ALLOW_ORIGIN=
+DISALLOW_ORIGIN=
+ALLOW_IP=
+DISALLOW_IP=
+
+################################################################################
+# Authentication
+################################################################################
+# PrepUp backend must send this same token as JUDGE0_API_KEY.
+AUTHN_HEADER=X-Auth-Token
+AUTHN_TOKEN=CHANGE_ME_JUDGE0_AUTH_TOKEN
+
+# Authorization token is only needed for protected Judge0 admin endpoints.
+AUTHZ_HEADER=X-Auth-User
+AUTHZ_TOKEN=CHANGE_ME_JUDGE0_AUTHZ_TOKEN
+
+################################################################################
+# Redis
+################################################################################
+REDIS_HOST=redis
+REDIS_PORT=6379
+REDIS_PASSWORD=CHANGE_ME_REDIS_PASSWORD
+
+################################################################################
+# PostgreSQL
+################################################################################
+POSTGRES_HOST=db
+POSTGRES_PORT=5432
+POSTGRES_DB=judge0
+POSTGRES_USER=judge0
+POSTGRES_PASSWORD=CHANGE_ME_POSTGRES_PASSWORD
+
+################################################################################
+# Submission Limits
+################################################################################
+CPU_TIME_LIMIT=5
+MAX_CPU_TIME_LIMIT=15
+CPU_EXTRA_TIME=1
+MAX_CPU_EXTRA_TIME=5
+WALL_TIME_LIMIT=10
+MAX_WALL_TIME_LIMIT=20
+MEMORY_LIMIT=128000
+MAX_MEMORY_LIMIT=512000
+STACK_LIMIT=64000
+MAX_STACK_LIMIT=128000
+MAX_PROCESSES_AND_OR_THREADS=60
+MAX_MAX_PROCESSES_AND_OR_THREADS=120
+MAX_FILE_SIZE=1024
+MAX_MAX_FILE_SIZE=4096
+NUMBER_OF_RUNS=1
+MAX_NUMBER_OF_RUNS=5
+REDIRECT_STDERR_TO_STDOUT=false
+MAX_EXTRACT_SIZE=10240
+ALLOW_ENABLE_NETWORK=false
+ENABLE_NETWORK=false
+
+################################################################################
+# Rails
+################################################################################
+RAILS_ENV=production
+RAILS_MAX_THREADS=
+RAILS_SERVER_PROCESSES=2
+SECRET_KEY_BASE=CHANGE_ME_SECRET_KEY_BASE
