@@ -47,6 +47,18 @@ Check Judge0:
 
 Expected output includes Judge0 version metadata.
 
+## Docker Image
+
+The Judge0 app container is built from `Dockerfile`, which wraps the official Judge0 image:
+
+```bash
+sudo docker build \
+  --build-arg JUDGE0_VERSION=1.13.1 \
+  -t prepup-judge0:1.13.1 .
+```
+
+You normally do not need to run that command manually because `docker-compose.yml` builds the image for the `server` and `workers` services.
+
 ## Connect PrepUp Backend
 
 On the PrepUp backend host, set:
@@ -134,6 +146,7 @@ sudo ./scripts/start.sh
 ## Files
 
 - `docker-compose.yml`: Judge0 server, workers, Redis, Postgres
+- `Dockerfile`: PrepUp-pinned Judge0 app image
 - `judge0.conf.example`: sanitized Judge0 config template
 - `.env.example`: Docker Compose bind-address setting
 - `scripts/generate-secrets.sh`: creates secure local config files
