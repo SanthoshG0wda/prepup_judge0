@@ -1,5 +1,5 @@
 ################################################################################
-# PrepUp Judge0 Service Configuration
+# Edvolve Judge0 Service Configuration
 ################################################################################
 # Copy this file to judge0.conf, then replace all CHANGE_ME values.
 # Helper: ./scripts/generate-secrets.sh

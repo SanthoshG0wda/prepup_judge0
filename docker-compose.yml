@@ -11,7 +11,7 @@ services:
       context: .
       args:
         JUDGE0_VERSION: ${JUDGE0_VERSION:-1.13.1}
-    image: prepup-judge0:${JUDGE0_VERSION:-1.13.1}
+    image: edvolve-judge0:${JUDGE0_VERSION:-1.13.1}
     env_file: judge0.conf
     volumes:
       - ./judge0.conf:/judge0.conf:ro
@@ -26,7 +26,7 @@ services:
       context: .
       args:
         JUDGE0_VERSION: ${JUDGE0_VERSION:-1.13.1}
-    image: prepup-judge0:${JUDGE0_VERSION:-1.13.1}
+    image: edvolve-judge0:${JUDGE0_VERSION:-1.13.1}
     command: ["./scripts/workers"]
     env_file: judge0.conf
     volumes:
